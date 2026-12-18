@@ -1,47 +1,42 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import { useAppName } from "@/app-name";
-import { useRootScreens } from "@/root-screens";
-import type { StarterScreenProps } from "@/root-screens";
+import { Courses } from "@/components/Courses";
+import { Dashboard } from "@/components/Dashboard";
+import { NotificationBell } from "@/components/NotificationBell";
+import { SettingsForm } from "@/components/SettingsForm";
 
-const STARTER_PATHS = {
-  // i18n-exempt: a path
-  file: "apps/web/src/routes/index.tsx",
-  // i18n-exempt: a path
-  directory: "apps/web/src/routes/",
-};
-
-const PlainStarter = ({ texts, appName, paths }: StarterScreenProps) => (
-  <main className="mx-auto flex min-h-full max-w-2xl flex-col justify-center gap-2 p-8">
-    <p className="text-sm">{texts.starterEyebrow}</p>
-    <h1 className="text-3xl font-semibold">{appName}</h1>
-    <p>
-      {texts.starterHint({
-        // Paths read left to right in any language.
-        file: <code dir="ltr">{paths.file}</code>,
-        directory: <code dir="ltr">{paths.directory}</code>,
-      })}
-    </p>
-  </main>
-);
-
-/** The starter page: the contributed screen when there is one (`root-screens.tsx`), else a plain one. */
 const Home = () => {
   const appName = useAppName();
-  const { screens, texts } = useRootScreens();
-  const Screen = screens.Starter ?? PlainStarter;
 
-  return <Screen texts={texts} appName={appName} paths={STARTER_PATHS} />;
+  return (
+    <div className="min-h-full bg-gray-50">
+      <header className="border-b bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between p-4">
+          <h1 className="text-2xl font-bold">{appName}</h1>
+          <NotificationBell />
+        </div>
+        <nav className="mx-auto flex max-w-5xl gap-4 px-4 pb-3 text-sm">
+          <a href="#dashboard">Tableau de bord</a>
+          <a href="#courses">Cours</a>
+          <a href="#settings">Paramètres</a>
+        </nav>
+      </header>
+      <main className="mx-auto grid max-w-5xl gap-8 p-4">
+        <section id="dashboard">
+          <Dashboard />
+        </section>
+        <section id="courses">
+          <Courses />
+        </section>
+        <section id="settings">
+          <SettingsForm />
+        </section>
+      </main>
+    </div>
+  );
 };
 
 export const Route = createFileRoute("/")({
-  beforeLoad: ({ context }) => {
-    const to = context.landingPath();
-
-    if (to !== undefined && to !== "" && to !== "/") {
-      // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router's redirect is thrown, by design
-      throw redirect({ href: to });
-    }
-  },
   component: Home,
 });

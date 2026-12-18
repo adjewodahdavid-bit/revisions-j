@@ -5,6 +5,142 @@ export type ClientOptions = {
 };
 
 /**
+ * CoursePayload
+ */
+export type CoursePayload = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Exact Days
+     */
+    exact_days?: Array<number> | null;
+    /**
+     * Reminder Count
+     */
+    reminder_count?: number | null;
+    /**
+     * Schedule Mode
+     */
+    schedule_mode?: 'exact' | 'count' | null;
+    /**
+     * Start Date
+     */
+    start_date: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Use Global Schedule
+     */
+    use_global_schedule?: boolean;
+};
+
+/**
+ * CourseResponse
+ */
+export type CourseResponse = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Exact Days
+     */
+    exact_days: Array<number> | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Reminder Count
+     */
+    reminder_count: number | null;
+    /**
+     * Revisions
+     */
+    revisions: Array<RevisionResponse>;
+    /**
+     * Schedule Mode
+     */
+    schedule_mode: 'exact' | 'count' | null;
+    /**
+     * Start Date
+     */
+    start_date: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Use Global Schedule
+     */
+    use_global_schedule: boolean;
+};
+
+/**
+ * DashboardResponse
+ */
+export type DashboardResponse = {
+    /**
+     * Completed
+     */
+    completed: Array<DashboardRevision>;
+    /**
+     * Due
+     */
+    due: Array<DashboardRevision>;
+    /**
+     * Overdue
+     */
+    overdue: Array<DashboardRevision>;
+    /**
+     * Upcoming
+     */
+    upcoming: Array<DashboardRevision>;
+};
+
+/**
+ * DashboardRevision
+ */
+export type DashboardRevision = {
+    /**
+     * Completed On
+     */
+    completed_on: string | null;
+    /**
+     * Course Id
+     */
+    course_id: string;
+    /**
+     * Course Title
+     */
+    course_title: string;
+    /**
+     * Due Date
+     */
+    due_date: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Position
+     */
+    position: number;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -16,6 +152,16 @@ export type DependencyStatus = {
      * Reachable
      */
     reachable?: boolean | null;
+};
+
+/**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
 };
 
 /**
@@ -38,6 +184,297 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * NotificationResponse
+ */
+export type NotificationResponse = {
+    /**
+     * Count
+     */
+    count: number;
+    /**
+     * Revisions
+     */
+    revisions: Array<DashboardRevision>;
+};
+
+/**
+ * RevisionResponse
+ */
+export type RevisionResponse = {
+    /**
+     * Completed On
+     */
+    completed_on: string | null;
+    /**
+     * Course Id
+     */
+    course_id: string;
+    /**
+     * Due Date
+     */
+    due_date: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Position
+     */
+    position: number;
+};
+
+/**
+ * SettingsPayload
+ */
+export type SettingsPayload = {
+    /**
+     * Exact Days
+     */
+    exact_days?: Array<number>;
+    /**
+     * Reminder Count
+     */
+    reminder_count?: number;
+    /**
+     * Schedule Mode
+     */
+    schedule_mode?: 'exact' | 'count';
+};
+
+/**
+ * SettingsResponse
+ */
+export type SettingsResponse = {
+    /**
+     * Exact Days
+     */
+    exact_days: Array<number>;
+    /**
+     * Reminder Count
+     */
+    reminder_count: number;
+    /**
+     * Schedule Mode
+     */
+    schedule_mode: 'exact' | 'count';
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
+export type ListCoursesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/courses';
+};
+
+export type ListCoursesResponses = {
+    /**
+     * Response List Courses
+     *
+     * Successful Response
+     */
+    200: Array<CourseResponse>;
+};
+
+export type ListCoursesResponse = ListCoursesResponses[keyof ListCoursesResponses];
+
+export type CreateCourseData = {
+    body: CoursePayload;
+    path?: never;
+    query?: never;
+    url: '/api/courses';
+};
+
+export type CreateCourseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateCourseError = CreateCourseErrors[keyof CreateCourseErrors];
+
+export type CreateCourseResponses = {
+    /**
+     * Successful Response
+     */
+    201: CourseResponse;
+};
+
+export type CreateCourseResponse = CreateCourseResponses[keyof CreateCourseResponses];
+
+export type DeleteCourseData = {
+    body?: never;
+    path: {
+        /**
+         * Course Id
+         */
+        course_id: string;
+    };
+    query?: never;
+    url: '/api/courses/{course_id}';
+};
+
+export type DeleteCourseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteCourseError = DeleteCourseErrors[keyof DeleteCourseErrors];
+
+export type DeleteCourseResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteCourseResponse = DeleteCourseResponses[keyof DeleteCourseResponses];
+
+export type GetCourseData = {
+    body?: never;
+    path: {
+        /**
+         * Course Id
+         */
+        course_id: string;
+    };
+    query?: never;
+    url: '/api/courses/{course_id}';
+};
+
+export type GetCourseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetCourseError = GetCourseErrors[keyof GetCourseErrors];
+
+export type GetCourseResponses = {
+    /**
+     * Successful Response
+     */
+    200: CourseResponse;
+};
+
+export type GetCourseResponse = GetCourseResponses[keyof GetCourseResponses];
+
+export type UpdateCourseData = {
+    body: CoursePayload;
+    path: {
+        /**
+         * Course Id
+         */
+        course_id: string;
+    };
+    query?: never;
+    url: '/api/courses/{course_id}';
+};
+
+export type UpdateCourseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateCourseError = UpdateCourseErrors[keyof UpdateCourseErrors];
+
+export type UpdateCourseResponses = {
+    /**
+     * Successful Response
+     */
+    200: CourseResponse;
+};
+
+export type UpdateCourseResponse = UpdateCourseResponses[keyof UpdateCourseResponses];
+
+export type CompleteRevisionData = {
+    body?: never;
+    path: {
+        /**
+         * Course Id
+         */
+        course_id: string;
+        /**
+         * Revision Id
+         */
+        revision_id: string;
+    };
+    query?: never;
+    url: '/api/courses/{course_id}/revisions/{revision_id}/done';
+};
+
+export type CompleteRevisionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CompleteRevisionError = CompleteRevisionErrors[keyof CompleteRevisionErrors];
+
+export type CompleteRevisionResponses = {
+    /**
+     * Successful Response
+     */
+    200: RevisionResponse;
+};
+
+export type CompleteRevisionResponse = CompleteRevisionResponses[keyof CompleteRevisionResponses];
+
+export type GetDashboardData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/dashboard';
+};
+
+export type GetDashboardResponses = {
+    /**
+     * Successful Response
+     */
+    200: DashboardResponse;
+};
+
+export type GetDashboardResponse = GetDashboardResponses[keyof GetDashboardResponses];
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +490,60 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type GetTodayNotificationsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/notifications/today';
+};
+
+export type GetTodayNotificationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: NotificationResponse;
+};
+
+export type GetTodayNotificationsResponse = GetTodayNotificationsResponses[keyof GetTodayNotificationsResponses];
+
+export type GetSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/settings';
+};
+
+export type GetSettingsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SettingsResponse;
+};
+
+export type GetSettingsResponse = GetSettingsResponses[keyof GetSettingsResponses];
+
+export type UpdateSettingsData = {
+    body: SettingsPayload;
+    path?: never;
+    query?: never;
+    url: '/api/settings';
+};
+
+export type UpdateSettingsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateSettingsError = UpdateSettingsErrors[keyof UpdateSettingsErrors];
+
+export type UpdateSettingsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SettingsResponse;
+};
+
+export type UpdateSettingsResponse = UpdateSettingsResponses[keyof UpdateSettingsResponses];

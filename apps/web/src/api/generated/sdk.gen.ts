@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { CompleteRevisionData, CompleteRevisionErrors, CompleteRevisionResponses, CreateCourseData, CreateCourseErrors, CreateCourseResponses, DeleteCourseData, DeleteCourseErrors, DeleteCourseResponses, GetCourseData, GetCourseErrors, GetCourseResponses, GetDashboardData, GetDashboardResponses, GetSettingsData, GetSettingsResponses, GetTodayNotificationsData, GetTodayNotificationsResponses, HealthData, HealthResponses, ListCoursesData, ListCoursesResponses, UpdateCourseData, UpdateCourseErrors, UpdateCourseResponses, UpdateSettingsData, UpdateSettingsErrors, UpdateSettingsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -19,9 +19,80 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 };
 
 /**
+ * List Courses Route
+ */
+export const listCourses = <ThrowOnError extends boolean = false>(options?: Options<ListCoursesData, ThrowOnError>): RequestResult<ListCoursesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListCoursesResponses, unknown, ThrowOnError>({ url: '/api/courses', ...options });
+
+/**
+ * Create Course Route
+ */
+export const createCourse = <ThrowOnError extends boolean = false>(options: Options<CreateCourseData, ThrowOnError>): RequestResult<CreateCourseResponses, CreateCourseErrors, ThrowOnError> => (options.client ?? client).post<CreateCourseResponses, CreateCourseErrors, ThrowOnError>({
+    url: '/api/courses',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Course Route
+ */
+export const deleteCourse = <ThrowOnError extends boolean = false>(options: Options<DeleteCourseData, ThrowOnError>): RequestResult<DeleteCourseResponses, DeleteCourseErrors, ThrowOnError> => (options.client ?? client).delete<DeleteCourseResponses, DeleteCourseErrors, ThrowOnError>({ url: '/api/courses/{course_id}', ...options });
+
+/**
+ * Get Course Route
+ */
+export const getCourse = <ThrowOnError extends boolean = false>(options: Options<GetCourseData, ThrowOnError>): RequestResult<GetCourseResponses, GetCourseErrors, ThrowOnError> => (options.client ?? client).get<GetCourseResponses, GetCourseErrors, ThrowOnError>({ url: '/api/courses/{course_id}', ...options });
+
+/**
+ * Update Course Route
+ */
+export const updateCourse = <ThrowOnError extends boolean = false>(options: Options<UpdateCourseData, ThrowOnError>): RequestResult<UpdateCourseResponses, UpdateCourseErrors, ThrowOnError> => (options.client ?? client).put<UpdateCourseResponses, UpdateCourseErrors, ThrowOnError>({
+    url: '/api/courses/{course_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Complete Revision Route
+ */
+export const completeRevision = <ThrowOnError extends boolean = false>(options: Options<CompleteRevisionData, ThrowOnError>): RequestResult<CompleteRevisionResponses, CompleteRevisionErrors, ThrowOnError> => (options.client ?? client).post<CompleteRevisionResponses, CompleteRevisionErrors, ThrowOnError>({ url: '/api/courses/{course_id}/revisions/{revision_id}/done', ...options });
+
+/**
+ * Get Dashboard Route
+ */
+export const getDashboard = <ThrowOnError extends boolean = false>(options?: Options<GetDashboardData, ThrowOnError>): RequestResult<GetDashboardResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetDashboardResponses, unknown, ThrowOnError>({ url: '/api/dashboard', ...options });
+
+/**
  * Report dependency status; always answers 200
  *
  * The app's status and each dependency's: whether Mistral is configured, whether each checked
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Get Today Notifications Route
+ */
+export const getTodayNotifications = <ThrowOnError extends boolean = false>(options?: Options<GetTodayNotificationsData, ThrowOnError>): RequestResult<GetTodayNotificationsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetTodayNotificationsResponses, unknown, ThrowOnError>({ url: '/api/notifications/today', ...options });
+
+/**
+ * Get Settings Route
+ */
+export const getSettings = <ThrowOnError extends boolean = false>(options?: Options<GetSettingsData, ThrowOnError>): RequestResult<GetSettingsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetSettingsResponses, unknown, ThrowOnError>({ url: '/api/settings', ...options });
+
+/**
+ * Update Settings Route
+ */
+export const updateSettings = <ThrowOnError extends boolean = false>(options: Options<UpdateSettingsData, ThrowOnError>): RequestResult<UpdateSettingsResponses, UpdateSettingsErrors, ThrowOnError> => (options.client ?? client).put<UpdateSettingsResponses, UpdateSettingsErrors, ThrowOnError>({
+    url: '/api/settings',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

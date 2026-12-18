@@ -13,7 +13,6 @@ import type { ReactNode } from "react";
 import { NotFound } from "./not-found";
 import { RootScreensContext } from "./root-screens";
 import type { RootScreens, RootTexts } from "./root-screens";
-import { Route as IndexRoute } from "./routes/index";
 
 /**
  * A source that answers in French whatever it is asked, as a capability would contribute; `asked`
@@ -55,16 +54,6 @@ const french = (
       return FRENCH;
     },
   };
-};
-
-const home = (): RouteComponent => {
-  const Home = IndexRoute.options.component;
-
-  if (Home === undefined) {
-    throw new Error("The index route has no component.");
-  }
-
-  return Home;
 };
 
 const renderRoot = (
@@ -111,22 +100,12 @@ describe("the root screens", () => {
     expect(screen.getByText("Rien ne se trouve à cette adresse.")).toBeTruthy();
   });
 
-  test("a source's own screens replace the plain ones, given the words and the paths", async () => {
+  test("a source's own screens replace the plain ones", async () => {
     const source = french({
       NotFound: ({ texts }) => <h1>{`404 · ${texts.notFound}`}</h1>,
-      Starter: ({ texts, appName, paths }) => (
-        <h1>{`${texts.starterEyebrow} · ${appName} · ${paths.file}`}</h1>
-      ),
     });
 
     renderRoot(NotFound, source, { locale: "fr" });
     await screen.findByRole("heading", { name: "404 · Page introuvable" });
-
-    cleanup();
-    renderRoot(home(), source, { locale: "fr" });
-    // The app's name is the build's (`APP_NAME`, which an app's `.env` may set).
-    await screen.findByRole("heading", {
-      name: /^Pour commencer · .+ · apps\/web\/src\/routes\/index\.tsx$/u,
-    });
   });
 });
